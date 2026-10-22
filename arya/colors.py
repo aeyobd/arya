@@ -1,25 +1,35 @@
 import matplotlib as mpl
 
 
+# colourblind-friendly cycle (seaborn "colorblind")
+COLORS = ["#0173b2", "#de8f05", "#029e73", "#d55e00", "#cc78bc",
+          "#ca9161", "#fbafe4", "#949494", "#ece133", "#56b4e9"]
 
-def to_rgb(h):
-    return tuple(int(h[i:i+2], 16)/256 for i in (1, 3, 5))
+MARKERS = ["o", "+", "^", "*",
+           "o", "s", "d", "x", "1", "v"]
+FILL =    [True, True, True, True,
+           False, False, False, True, True, True]
+
 
 def get_cmap(reverse=False, to_white=False):
-    if to_white:
-        cm = cmap_w
-    else:
-        cm = cmap
-
+    cm = cmap_w if to_white else cmap
     if reverse:
-        cmap_rgb = [to_rgb(h) for h in cm[::-1]]
-    else:
-        cmap_rgb = [to_rgb(h) for h in cm]
+        cm = cm[::-1]
 
-    lcm = mpl.colors.ListedColormap(cmap_rgb)
-    lcm.set_under(cmap_rgb[0])
-    lcm.set_over(cmap_rgb[-1])
+    lcm = mpl.colors.ListedColormap(cm)
+    lcm.set_under(cm[0])
+    lcm.set_over(cm[-1])
     return lcm
+
+
+def register_cmaps():
+    """Register arya, arya_r, arya_w, and arya_wr with matplotlib."""
+    for name, kwargs in [("arya", {}),
+                         ("arya_r", {"reverse": True}),
+                         ("arya_w", {"to_white": True}),
+                         ("arya_wr", {"reverse": True, "to_white": True})]:
+        if name not in mpl.colormaps:
+            mpl.colormaps.register(get_cmap(**kwargs), name=name)
 
 
 # pallate c.o chroma.jl palette helper

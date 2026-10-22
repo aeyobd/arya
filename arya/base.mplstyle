@@ -1,0 +1,97 @@
+# arya base style. 
+# the smallest plot elements should be 0.3pt \approx 0.1mm
+
+#---------------Figure----------------
+figure.figsize:		3.33333333, 2.2570226
+figure.dpi:		200
+figure.facecolor:	white
+
+
+# savefigure nicely
+savefig.facecolor: 	white
+savefig.bbox:           tight
+
+
+# this enables truetype
+pdf.fonttype: 		42
+
+
+#---------------Latex----------------
+text.usetex:		      True
+mathtext.fontset: 	      custom
+text.latex.preamble:          \usepackage{amsmath} \usepackage[T1]{fontenc}
+axes.formatter.use_mathtext:  True
+
+
+#---------------Fonts----------------
+# Not too important since latex is used for fonts
+font.family:		serif
+font.serif: 		Times
+text.antialiased:       True
+
+font.size:              10
+figure.titlesize:       10
+axes.titlesize:         8
+axes.labelsize:         10
+xtick.labelsize:        8
+ytick.labelsize:        8
+legend.fontsize:        10
+
+
+#---------------Colours----------------
+text.color:             .15
+axes.labelcolor:        .15
+axes.edgecolor:         .15
+xtick.color:            .15
+ytick.color:            .15
+
+axes.prop_cycle:        cycler('color', ['0173b2', 'de8f05', '029e73', 'd55e00', 'cc78bc', 'ca9161', 'fbafe4', '949494', 'ece133', '56b4e9'])
+image.cmap:             arya
+
+
+#---------------Axes----------------
+axes.facecolor:         white
+axes.grid:              False
+axes.axisbelow:         True
+axes.spines.top:        True
+axes.spines.right:      True
+
+
+#---------------Lines----------------
+# the em-dash is 10pt x 0.5pt for 10pt times
+lines.linewidth:        2
+lines.solid_capstyle:   round
+lines.markersize:       2.5
+axes.linewidth:         1
+errorbar.capsize:       2.5
+
+patch.edgecolor:	none
+patch.force_edgecolor:  True
+hist.bins:              scott
+
+
+#---------------Legend----------------
+legend.numpoints:	1
+legend.frameon:		False
+legend.handletextpad:	0.25
+
+
+#---------------Ticks----------------
+xtick.direction:	in
+ytick.direction:	in
+xtick.top:		True
+xtick.bottom:	        True
+ytick.right:		True
+ytick.left:		True
+xtick.minor.visible:	True
+ytick.minor.visible:	True
+
+xtick.major.width:      1
+ytick.major.width:      1
+xtick.minor.width:      0.5
+ytick.minor.width:      0.5
+
+xtick.major.size:       3.3333333
+ytick.major.size:       3.3333333
+xtick.minor.size:       1.6666667
+ytick.minor.size:       1.6666667
