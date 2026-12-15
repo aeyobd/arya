@@ -26,7 +26,8 @@ axes.formatter.use_mathtext:  True
 #---------------Fonts----------------
 # Not too important since latex is used for fonts
 font.family:		serif
-font.serif: 		Times
+font.serif: 		cmr10
+font.cursive:           cmti10
 text.antialiased:       True
 
 font.size:              10
