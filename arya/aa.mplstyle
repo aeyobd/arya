@@ -1,0 +1,2 @@
+# A&A overlay on arya.base: Times text with txfonts maths
+text.latex.preamble:    \usepackage{amsmath} \usepackage{txfonts} \usepackage[T1]{fontenc}

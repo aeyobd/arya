@@ -16,10 +16,7 @@ def get_cmap(reverse=False, to_white=False):
     if reverse:
         cm = cm[::-1]
 
-    lcm = mpl.colors.ListedColormap(cm)
-    lcm.set_under(cm[0])
-    lcm.set_over(cm[-1])
-    return lcm
+    return mpl.colors.ListedColormap(cm).with_extremes(under=cm[0], over=cm[-1])
 
 
 def register_cmaps():

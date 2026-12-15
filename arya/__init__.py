@@ -7,7 +7,7 @@ from .helpers import (next_marker, reset_markers, marker_styles,
 register_cmaps()
 
 
-def use(journal=None, tick_steps=False):
+def use(journal=None, tick_steps=True, latex=True):
     """Apply the arya style, optionally with a journal overlay.
 
     Equivalent to plt.style.use(["arya.base", f"arya.{journal}"]).
@@ -21,3 +21,5 @@ def use(journal=None, tick_steps=False):
     if tick_steps:
         use_125_ticks()
 
+    if not latex:
+        plt.rcParams["text.usetex"] = False
